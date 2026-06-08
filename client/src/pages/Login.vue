@@ -44,23 +44,26 @@ async function handleLogin() {
   min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
 }
 .auth-card {
-  width: 100%; max-width: 400px; padding: 48px 40px;
-  background: rgba(255,255,255,0.1);
-  backdrop-filter: blur(40px) saturate(1.8);
-  -webkit-backdrop-filter: blur(40px) saturate(1.8);
-  border: 1px solid rgba(255,255,255,0.2);
+  width: 100%; max-width: 380px; padding: 44px 36px;
+  background: rgba(255,255,255,0.78);
+  backdrop-filter: blur(60px) saturate(1.8);
+  -webkit-backdrop-filter: blur(60px) saturate(1.8);
+  border: 0.5px solid rgba(0,0,0,0.04);
   border-radius: var(--radius-xl);
-  box-shadow: 0 24px 80px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.3);
+  box-shadow:
+    0 8px 40px rgba(0,0,0,0.06),
+    0 2px 10px rgba(0,0,0,0.03),
+    0 0.5px 0 rgba(255,255,255,0.95) inset;
 }
-.auth-brand { text-align: center; margin-bottom: 36px; }
-.brand-emoji { font-size: 48px; display: block; margin-bottom: 10px; }
-.brand-name { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
-.brand-desc { font-size: 15px; color: var(--text-secondary); margin-top: 6px; }
-.auth-form { display: flex; flex-direction: column; gap: 18px; }
-.field { display: flex; flex-direction: column; gap: 6px; }
-.field label { font-size: 13px; font-weight: 500; color: var(--text-secondary); }
-.btn-full { width: 100%; margin-top: 6px; }
-.auth-footer { text-align: center; margin-top: 24px; font-size: 14px; color: var(--text-secondary); }
+.auth-brand { text-align: center; margin-bottom: 32px; }
+.brand-emoji { font-size: 40px; display: block; margin-bottom: 8px; }
+.brand-name { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+.brand-desc { font-size: 14px; color: var(--text-secondary); margin-top: 4px; }
+.auth-form { display: flex; flex-direction: column; gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field label { font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+.btn-full { width: 100%; margin-top: 4px; }
+.auth-footer { text-align: center; margin-top: 22px; font-size: 13px; color: var(--text-secondary); }
 .auth-footer a { color: var(--primary); font-weight: 500; }
-@media (max-width: 480px) { .auth-card { padding: 36px 24px; } }
+@media (max-width: 480px) { .auth-card { padding: 32px 22px; } }
 </style>

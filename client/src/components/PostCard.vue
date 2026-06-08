@@ -22,8 +22,8 @@
 
     <footer class="post-footer">
       <button class="like-btn" :class="{ liked: post.isLiked }" @click.stop="handleLike">
-        <svg v-if="post.isLiked" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-        <svg v-else width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <svg v-if="post.isLiked" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <svg v-else width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
         <span>{{ post.likeCount || 0 }}</span>
       </button>
       <span class="vis-label">{{ post.isPublic ? '公开' : '仅自己' }}</span>
@@ -52,9 +52,9 @@ const gridClass = computed(() => {
 
 const avatarStyle = computed(() => {
   if (props.post.userAvatar) return {}
-  const colors = ['#ff6a3d','#667eea','#30d158','#af52de','#ff9500','#ff2d55']
+  const grays = ['#c7c7cc','#d1d1d6','#e5e5ea','#aeaeb2','#b0b0b5','#c0c0c5']
   const c = (props.post.userId||'').charCodeAt(0)||0
-  return { background: `linear-gradient(135deg, ${colors[c%colors.length]}, ${colors[(c+2)%colors.length]})`, color: '#fff' }
+  return { background: grays[c%grays.length], color: '#636366' }
 })
 
 function formatTime(d) {
@@ -79,58 +79,63 @@ async function handleLike() {
 
 <style scoped>
 .post-card {
-  background: rgba(255,255,255,0.12);
-  backdrop-filter: blur(24px) saturate(1.5);
-  -webkit-backdrop-filter: blur(24px) saturate(1.5);
-  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(40px) saturate(1.5);
+  -webkit-backdrop-filter: blur(40px) saturate(1.5);
+  border: 0.5px solid rgba(0,0,0,0.04);
   border-radius: var(--radius-lg);
-  padding: 20px 22px;
+  padding: 18px 20px;
   cursor: pointer;
-  transition: all 0.4s var(--ease);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+  transition: all 0.35s var(--ease);
+  box-shadow:
+    0 2px 10px rgba(0,0,0,0.04),
+    0 0.5px 0 rgba(255,255,255,0.95) inset,
+    0 -0.5px 0 rgba(0,0,0,0.03) inset;
 }
 .post-card:hover {
-  background: rgba(255,255,255,0.2);
-  border-color: rgba(255,255,255,0.35);
-  box-shadow: 0 8px 40px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.3);
-  transform: translateY(-3px);
+  background: rgba(255,255,255,0.85);
+  box-shadow:
+    0 8px 30px rgba(0,0,0,0.07),
+    0 2px 8px rgba(0,0,0,0.03),
+    0 0.5px 0 rgba(255,255,255,0.98) inset;
+  transform: translateY(-2px);
 }
 
-.post-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.post-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
 
 .avatar {
-  width: 40px; height: 40px; border-radius: 50%; overflow: hidden;
+  width: 36px; height: 36px; border-radius: 50%; overflow: hidden;
   display: flex; align-items: center; justify-content: center;
-  font-size: 15px; font-weight: 600; flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  font-size: 14px; font-weight: 600; flex-shrink: 0;
+  border: 0.5px solid rgba(0,0,0,0.06);
 }
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
 
 .header-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.author-name { font-size: 15px; font-weight: 600; color: var(--text); }
-.post-time { font-size: 12px; color: var(--text-tertiary); margin-top: 1px; }
+.author-name { font-size: 14px; font-weight: 600; color: var(--text); }
+.post-time { font-size: 11px; color: var(--text-tertiary); margin-top: 1px; }
 
 .meal-tag { flex-shrink: 0; }
 
-.post-text { font-size: 15px; line-height: 1.65; color: var(--text); margin-bottom: 12px; word-break: break-word; }
+.post-text { font-size: 14px; line-height: 1.55; color: var(--text); margin-bottom: 10px; word-break: break-word; }
 
-.post-images { display: grid; gap: 4px; border-radius: var(--radius-md); overflow: hidden; margin-bottom: 12px; }
+.post-images { display: grid; gap: 3px; border-radius: var(--radius-md); overflow: hidden; margin-bottom: 10px; }
 .grid-1 { grid-template-columns: 1fr; }
 .grid-1 .img-cell { aspect-ratio: 16/10; }
 .grid-2 { grid-template-columns: 1fr 1fr; }
 .grid-2x2 { grid-template-columns: 1fr 1fr; }
 .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
-.img-cell { position: relative; aspect-ratio: 1; overflow: hidden; background: rgba(255,255,255,0.06); }
-.img-cell img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s var(--ease); }
-.post-card:hover .img-cell img { transform: scale(1.04); }
+.img-cell { position: relative; aspect-ratio: 1; overflow: hidden; background: #f0f0f2; }
+.img-cell img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s var(--ease); }
+.post-card:hover .img-cell img { transform: scale(1.03); }
 
 .post-footer { display: flex; align-items: center; justify-content: space-between; }
 .like-btn {
-  display: flex; align-items: center; gap: 6px;
-  padding: 6px 12px; border-radius: var(--radius-pill);
-  font-size: 14px; color: var(--text-secondary); transition: all 0.25s var(--ease);
+  display: flex; align-items: center; gap: 5px;
+  padding: 5px 10px; border-radius: var(--radius-pill);
+  font-size: 13px; color: var(--text-secondary); transition: all 0.2s var(--ease);
 }
-.like-btn:hover { background: rgba(255,255,255,0.1); color: #ff453a; }
-.like-btn.liked { color: #ff453a; }
-.vis-label { font-size: 12px; color: var(--text-tertiary); }
+.like-btn:hover { background: rgba(0,0,0,0.04); color: var(--accent-red); }
+.like-btn.liked { color: var(--accent-red); }
+.vis-label { font-size: 11px; color: var(--text-tertiary); }
 </style>
