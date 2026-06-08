@@ -35,6 +35,16 @@ app.get('/api/health', (req, res) => {
   res.json({ code: 0, message: '服务运行正常', time: new Date().toISOString() });
 });
 
+// 生产模式：服务前端静态文件
+const clientDist = path.join(__dirname, '..', 'client', 'dist');
+if (require('fs').existsSync(clientDist)) {
+  app.use(express.static(clientDist));
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) return next();
+    res.sendFile(path.join(clientDist, 'index.html'));
+  });
+}
+
 // 定时任务：每天 00:00 清理昨日社区动态
 cron.schedule('0 0 0 * * *', () => {
   console.log('[定时任务] 开始执行每日清理...');

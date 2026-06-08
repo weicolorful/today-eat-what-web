@@ -178,11 +178,11 @@ input, textarea { border: none; outline: none; font-family: inherit; font-size: 
 .textarea { resize: none; line-height: 1.6; }
 
 /* ===== Tags ===== */
-.tag { display: inline-flex; align-items: center; gap: 4px; padding: 5px 14px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 600; backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.12); }
-.tag-breakfast { background: rgba(255,152,0,0.3); color: #ffe0b2; }
-.tag-lunch { background: rgba(76,175,80,0.3); color: #c8e6c9; }
-.tag-dinner { background: rgba(33,150,243,0.3); color: #bbdefb; }
-.tag-snack { background: rgba(233,30,99,0.3); color: #f8bbd0; }
+.tag { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+.tag-breakfast { color: var(--text-secondary); }
+.tag-lunch { color: var(--text-secondary); }
+.tag-dinner { color: var(--text-secondary); }
+.tag-snack { color: var(--text-secondary); }
 
 /* ===== Sections ===== */
 .section { padding: 60px 0; }
