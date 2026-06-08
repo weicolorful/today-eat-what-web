@@ -111,84 +111,68 @@ onMounted(() => { loadUserInfo(); loadMyPosts() })
 </script>
 
 <style scoped>
-.profile-hero { padding: 56px 0 32px; }
-.profile-top { display: flex; align-items: center; gap: 18px; }
+.profile-hero { padding: 64px 0 36px; }
+.profile-top { display: flex; align-items: center; gap: 20px; }
 .profile-avatar {
-  width: 64px; height: 64px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+  width: 72px; height: 72px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
   display: flex; align-items: center; justify-content: center;
-  background: #e5e5ea;
-  border: 0.5px solid rgba(0,0,0,0.06);
+  background: linear-gradient(135deg, var(--primary), #ff8a65);
+  box-shadow: 0 4px 20px var(--primary-glow);
 }
 .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
-.avatar-letter { font-size: 24px; font-weight: 600; color: #8e8e93; }
+.avatar-letter { font-size: 28px; font-weight: 600; color: white; }
 .profile-info { flex: 1; }
-.profile-name { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
-.profile-handle { font-size: 14px; color: var(--text-secondary); margin-top: 2px; }
-.edit-btn { padding: 8px 20px; font-size: 13px; }
+.profile-name { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+.profile-handle { font-size: 15px; color: var(--text-secondary); margin-top: 2px; }
+.edit-btn { padding: 10px 22px; font-size: 14px; }
 
-.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 24px; }
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 28px; }
 .stat-card {
-  text-align: center; padding: 18px 6px;
-  background: rgba(255,255,255,0.65);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 0.5px solid rgba(0,0,0,0.04);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-xs), 0 0.5px 0 rgba(255,255,255,0.9) inset;
-  transition: all 0.25s var(--ease);
+  text-align: center; padding: 20px 8px;
+  background: rgba(255,255,255,0.08); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius-lg);
+  transition: all 0.3s var(--ease);
 }
-.stat-card:hover { background: rgba(255,255,255,0.82); box-shadow: var(--shadow-sm), 0 0.5px 0 rgba(255,255,255,0.95) inset; }
-.stat-value { display: block; font-size: 26px; font-weight: 700; color: var(--text); }
-.stat-label { display: block; font-size: 12px; color: var(--text-secondary); margin-top: 3px; }
+.stat-card:hover { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.25); }
+.stat-value { display: block; font-size: 28px; font-weight: 700; color: var(--text); }
+.stat-label { display: block; font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
 
-.posts-section { padding: 40px 0 40px; }
-.post-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.load-more-wrap { display: flex; justify-content: center; padding: 28px 0; }
+.posts-section { padding: 48px 0 48px; }
+.post-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.load-more-wrap { display: flex; justify-content: center; padding: 32px 0; }
 
-.logout-section { padding: 0 0 72px; }
+.logout-section { padding: 0 0 80px; }
 .logout-btn {
-  width: 100%; padding: 13px; font-size: 14px; font-weight: 500;
-  background: rgba(255,255,255,0.55);
-  border: 0.5px solid rgba(0,0,0,0.04);
-  border-radius: var(--radius-md);
-  color: var(--accent-red);
-  transition: all 0.2s var(--ease);
-  box-shadow: var(--shadow-xs);
+  width: 100%; padding: 14px; font-size: 15px; font-weight: 500;
+  background: rgba(255,69,58,0.12); border: 1px solid rgba(255,69,58,0.2); border-radius: var(--radius-md);
+  color: #ff6b6b; transition: all 0.25s var(--ease);
 }
-.logout-btn:hover { background: rgba(255,255,255,0.8); }
+.logout-btn:hover { background: rgba(255,69,58,0.2); border-color: rgba(255,69,58,0.35); }
 
 .modal-backdrop {
-  position: fixed; inset: 0;
-  background: rgba(0,0,0,0.1);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   display: flex; align-items: center; justify-content: center; z-index: 2000; padding: 20px;
   animation: fadeIn 0.2s ease;
 }
 .modal-card {
-  padding: 28px; width: 100%; max-width: 380px;
-  background: rgba(255,255,255,0.88);
-  backdrop-filter: blur(60px) saturate(1.8);
-  -webkit-backdrop-filter: blur(60px) saturate(1.8);
-  border: 0.5px solid rgba(0,0,0,0.04);
-  border-radius: var(--radius-xl);
-  box-shadow:
-    0 16px 48px rgba(0,0,0,0.08),
-    0 4px 16px rgba(0,0,0,0.04),
-    0 0.5px 0 rgba(255,255,255,0.98) inset;
-  animation: slideUp 0.35s var(--ease-out);
+  padding: 32px; width: 100%; max-width: 420px;
+  background: rgba(255,255,255,0.12); backdrop-filter: blur(40px) saturate(1.8); -webkit-backdrop-filter: blur(40px) saturate(1.8);
+  border: 1px solid rgba(255,255,255,0.2); border-radius: var(--radius-xl);
+  box-shadow: 0 24px 80px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.25);
+  animation: slideUp 0.4s var(--ease-spring);
 }
-.modal-title { font-size: 19px; font-weight: 600; color: var(--text); margin-bottom: 20px; }
-.modal-field { margin-bottom: 14px; }
-.modal-field label { display: block; font-size: 12px; font-weight: 500; color: var(--text-secondary); margin-bottom: 5px; }
-.modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+.modal-title { font-size: 21px; font-weight: 600; color: var(--text); margin-bottom: 24px; }
+.modal-field { margin-bottom: 16px; }
+.modal-field label { display: block; font-size: 13px; font-weight: 500; color: var(--text-secondary); margin-bottom: 6px; }
+.modal-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px; }
 
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes slideUp { from { opacity: 0; transform: translateY(16px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
 @media (max-width: 734px) {
-  .profile-name { font-size: 20px; }
-  .stat-value { font-size: 20px; }
+  .profile-name { font-size: 22px; }
+  .stat-value { font-size: 22px; }
   .post-grid { grid-template-columns: 1fr; }
 }
 </style>
